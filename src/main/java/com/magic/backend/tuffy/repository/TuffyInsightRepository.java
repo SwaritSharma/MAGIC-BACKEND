@@ -1,0 +1,13 @@
+package com.magic.backend.tuffy.repository;
+
+import com.magic.backend.tuffy.entity.TuffyInsight;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+import java.util.UUID;
+
+@Repository
+public interface TuffyInsightRepository extends JpaRepository<TuffyInsight, UUID> {
+    List<TuffyInsight> findByRelationshipId(UUID relationshipId);
+}
