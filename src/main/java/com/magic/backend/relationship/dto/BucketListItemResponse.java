@@ -1,7 +1,7 @@
 package com.magic.backend.relationship.dto;
 
 import lombok.*;
-import java.time.OffsetDateTime;
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Getter
@@ -15,5 +15,5 @@ public class BucketListItemResponse {
     private String title;
     private String description;
     private String status;
-    private OffsetDateTime targetDate;
+    private LocalDateTime targetDate;
 }

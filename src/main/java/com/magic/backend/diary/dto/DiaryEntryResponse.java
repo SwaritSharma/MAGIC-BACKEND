@@ -3,7 +3,7 @@ package com.magic.backend.diary.dto;
 import com.magic.backend.diary.entity.Mood;
 import lombok.*;
 import java.time.LocalDate;
-import java.time.OffsetDateTime;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -24,6 +24,6 @@ public class DiaryEntryResponse {
     private boolean aiProcessed;
     private String emotionalSummary;
     private com.magic.backend.music.dto.SongResponse song;
-    private OffsetDateTime createdAt;
-    private OffsetDateTime updatedAt;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
 }

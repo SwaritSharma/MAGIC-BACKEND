@@ -3,7 +3,7 @@ package com.magic.backend.memory.dto;
 import com.magic.backend.memory.entity.MemoryType;
 import lombok.*;
 import java.time.LocalDate;
-import java.time.OffsetDateTime;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -31,6 +31,6 @@ public class MemoryResponse {
     private Set<String> tags;
     private List<MemoryAttachmentResponse> attachments;
     private com.magic.backend.music.dto.SongResponse song;
-    private OffsetDateTime createdAt;
-    private OffsetDateTime updatedAt;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
 }

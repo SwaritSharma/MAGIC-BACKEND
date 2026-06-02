@@ -4,7 +4,7 @@ import com.magic.backend.relationship.entity.BucketListStatus;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.*;
-import java.time.OffsetDateTime;
+import java.time.LocalDateTime;
 
 @Getter
 @Setter
@@ -22,5 +22,5 @@ public class BucketListItemRequest {
     @Builder.Default
     private BucketListStatus status = BucketListStatus.PENDING;
 
-    private OffsetDateTime targetDate;
+    private LocalDateTime targetDate;
 }

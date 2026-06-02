@@ -31,7 +31,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
-import java.time.OffsetDateTime;
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Service
@@ -143,7 +143,7 @@ public class TuffyVoiceService {
             interaction = interactionRepository.save(interaction);
             
             session.setMessageCount(session.getMessageCount() + 2);
-            session.setUpdatedAt(OffsetDateTime.now());
+            session.setUpdatedAt(LocalDateTime.now());
             sessionRepository.save(session);
             
             return VoiceChatResponse.builder()
@@ -167,7 +167,7 @@ public class TuffyVoiceService {
                 user.getId(), relationship.getId(), VoiceSessionStatus.ACTIVE)
                 .map(session -> {
                     // Check timeout
-                    if (session.getUpdatedAt().plusMinutes(sessionTimeoutMinutes).isBefore(OffsetDateTime.now())) {
+                    if (session.getUpdatedAt() != null && session.getUpdatedAt().plusMinutes(sessionTimeoutMinutes).isBefore(LocalDateTime.now())) {
                         session.setSessionStatus(VoiceSessionStatus.TIMED_OUT);
                         session.setEndedAt(LocalDateTime.now());
                         sessionRepository.save(session);

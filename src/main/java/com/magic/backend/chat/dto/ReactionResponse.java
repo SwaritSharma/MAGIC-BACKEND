@@ -1,7 +1,7 @@
 package com.magic.backend.chat.dto;
 
 import lombok.*;
-import java.time.OffsetDateTime;
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Getter
@@ -14,5 +14,5 @@ public class ReactionResponse {
     private UUID messageId;
     private UUID userId;
     private String reactionEmoji;
-    private OffsetDateTime createdAt;
+    private LocalDateTime createdAt;
 }

@@ -4,7 +4,7 @@ import com.magic.backend.common.entity.BaseEntity;
 import com.magic.backend.user.entity.User;
 import jakarta.persistence.*;
 import lombok.*;
-import java.time.OffsetDateTime;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "reactions", uniqueConstraints = {
@@ -29,10 +29,10 @@ public class Reaction extends BaseEntity {
     private String reactionEmoji;
 
     @Column(name = "created_at", nullable = false, updatable = false)
-    private OffsetDateTime createdAt;
+    private LocalDateTime createdAt;
 
     @PrePersist
     protected void onCreate() {
-        createdAt = OffsetDateTime.now();
+        createdAt = LocalDateTime.now();
     }
 }

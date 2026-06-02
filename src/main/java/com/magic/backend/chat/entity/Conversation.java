@@ -4,7 +4,7 @@ import com.magic.backend.common.entity.BaseEntity;
 import com.magic.backend.relationship.entity.Relationship;
 import jakarta.persistence.*;
 import lombok.*;
-import java.time.OffsetDateTime;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "conversations")
@@ -25,10 +25,10 @@ public class Conversation extends BaseEntity {
     private ConversationType type = ConversationType.DIRECT;
 
     @Column(name = "created_at", nullable = false, updatable = false)
-    private OffsetDateTime createdAt;
+    private LocalDateTime createdAt;
 
     @PrePersist
     protected void onCreate() {
-        createdAt = OffsetDateTime.now();
+        createdAt = LocalDateTime.now();
     }
 }

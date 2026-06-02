@@ -12,6 +12,8 @@ import com.magic.backend.relationship.mapper.RelationshipMapper;
 import com.magic.backend.relationship.repository.MembershipRepository;
 import com.magic.backend.relationship.repository.RelationshipRepository;
 import com.magic.backend.user.entity.User;
+import com.magic.backend.user.entity.UserProfile;
+import com.magic.backend.user.repository.UserProfileRepository;
 import com.magic.backend.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -29,6 +31,7 @@ public class RelationshipService {
     private final RelationshipRepository relationshipRepository;
     private final MembershipRepository membershipRepository;
     private final UserRepository userRepository;
+    private final UserProfileRepository userProfileRepository;
     private final RelationshipMapper relationshipMapper;
 
     @Transactional
@@ -36,16 +39,19 @@ public class RelationshipService {
         User creator = userRepository.findById(currentUserId)
                 .orElseThrow(() -> new ResourceNotFoundException("Creator user not found"));
 
-        User partner = userRepository.findByEmail(request.getPartnerEmail())
-                .orElseThrow(() -> new ResourceNotFoundException("Partner user not found with email: " + request.getPartnerEmail()));
+        User partner = null;
+        if (request.getPartnerEmail() != null && !request.getPartnerEmail().trim().isEmpty()) {
+            partner = userRepository.findByEmail(request.getPartnerEmail())
+                    .orElseThrow(() -> new ResourceNotFoundException("Partner user not found with email: " + request.getPartnerEmail() + ". They must sign up first!"));
 
-        if (creator.getId().equals(partner.getId())) {
-            throw new BusinessException("You cannot create a relationship with yourself.");
+            if (creator.getId().equals(partner.getId())) {
+                throw new BusinessException("You cannot create a relationship with yourself.");
+            }
+            validateUserIsFree(partner.getId());
         }
 
-        // Validate that neither user is currently in an active relationship
+        // Validate that creator is currently not in an active relationship
         validateUserIsFree(creator.getId());
-        validateUserIsFree(partner.getId());
 
         // Create new Relationship
         Relationship relationship = Relationship.builder()
@@ -62,16 +68,20 @@ public class RelationshipService {
                 .build();
         membershipRepository.save(creatorMembership);
 
-        // Create Partner Membership (PARTNER)
-        Membership partnerMembership = Membership.builder()
-                .relationship(savedRelationship)
-                .user(partner)
-                .role(MembershipRole.PARTNER)
-                .build();
-        membershipRepository.save(partnerMembership);
+        // Create Partner Membership (PARTNER) if partner exists
+        if (partner != null) {
+            Membership partnerMembership = Membership.builder()
+                    .relationship(savedRelationship)
+                    .user(partner)
+                    .role(MembershipRole.PARTNER)
+                    .build();
+            membershipRepository.save(partnerMembership);
+            log.info("Relationship '{}' created between {} and {}", savedRelationship.getName(), creator.getEmail(), partner.getEmail());
+        } else {
+            log.info("Relationship '{}' created solo by {}", savedRelationship.getName(), creator.getEmail());
+        }
 
-        log.info("Relationship '{}' created between {} and {}", savedRelationship.getName(), creator.getEmail(), partner.getEmail());
-        return relationshipMapper.toResponse(savedRelationship);
+        return enrichRelationshipResponse(relationshipMapper.toResponse(savedRelationship), savedRelationship, currentUserId);
     }
 
     @Transactional(readOnly = true)
@@ -84,7 +94,7 @@ public class RelationshipService {
                 .findFirst()
                 .orElseThrow(() -> new ResourceNotFoundException("No active relationship found for current user"));
 
-        return relationshipMapper.toResponse(activeRelationship);
+        return enrichRelationshipResponse(relationshipMapper.toResponse(activeRelationship), activeRelationship, currentUserId);
     }
 
     @Transactional(readOnly = true)
@@ -92,7 +102,7 @@ public class RelationshipService {
         validateMembership(currentUserId, relationshipId);
         Relationship relationship = relationshipRepository.findById(relationshipId)
                 .orElseThrow(() -> new ResourceNotFoundException("Relationship not found: " + relationshipId));
-        return relationshipMapper.toResponse(relationship);
+        return enrichRelationshipResponse(relationshipMapper.toResponse(relationship), relationship, currentUserId);
     }
 
     @Transactional
@@ -109,7 +119,23 @@ public class RelationshipService {
         relationship.setName(newName);
         Relationship saved = relationshipRepository.save(relationship);
         log.info("Relationship ID {} name updated to '{}'", relationshipId, newName);
-        return relationshipMapper.toResponse(saved);
+        return enrichRelationshipResponse(relationshipMapper.toResponse(saved), saved, currentUserId);
+    }
+
+    private RelationshipResponse enrichRelationshipResponse(RelationshipResponse response, Relationship relationship, UUID currentUserId) {
+        List<Membership> memberships = membershipRepository.findByRelationshipId(relationship.getId());
+        memberships.stream()
+                .filter(m -> !m.getUser().getId().equals(currentUserId))
+                .findFirst()
+                .ifPresent(partnerMembership -> {
+                    UUID partnerId = partnerMembership.getUser().getId();
+                    response.setPartnerId(partnerId);
+                    userProfileRepository.findByUserId(partnerId).ifPresent(profile -> {
+                        response.setPartnerName(profile.getDisplayName());
+                        response.setPartnerAvatarUrl(profile.getAvatarUrl());
+                    });
+                });
+        return response;
     }
 
     public void validateMembership(UUID userId, UUID relationshipId) {

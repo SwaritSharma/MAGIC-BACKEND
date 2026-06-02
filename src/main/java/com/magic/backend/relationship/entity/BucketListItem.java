@@ -5,7 +5,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.*;
-import java.time.OffsetDateTime;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "bucket_list_items")
@@ -34,5 +34,5 @@ public class BucketListItem extends AuditEntity {
     private BucketListStatus status = BucketListStatus.PENDING;
 
     @Column(name = "target_date")
-    private OffsetDateTime targetDate;
+    private LocalDateTime targetDate;
 }

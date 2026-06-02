@@ -4,7 +4,7 @@ import com.magic.backend.common.entity.BaseEntity;
 import com.magic.backend.user.entity.User;
 import jakarta.persistence.*;
 import lombok.*;
-import java.time.OffsetDateTime;
+import java.time.LocalDateTime;
 
 /**
  * Ordered track entry inside a playlist.
@@ -40,5 +40,5 @@ public class PlaylistTrack extends BaseEntity {
 
     @Column(name = "created_at", nullable = false, updatable = false)
     @Builder.Default
-    private OffsetDateTime createdAt = OffsetDateTime.now();
+    private LocalDateTime createdAt = LocalDateTime.now();
 }

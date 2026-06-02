@@ -1,7 +1,7 @@
 package com.magic.backend.chat.dto;
 
 import lombok.*;
-import java.time.OffsetDateTime;
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Getter
@@ -16,5 +16,5 @@ public class MessageResponse {
     private String content;
     private String type;
     private String status;
-    private OffsetDateTime createdAt;
+    private LocalDateTime createdAt;
 }

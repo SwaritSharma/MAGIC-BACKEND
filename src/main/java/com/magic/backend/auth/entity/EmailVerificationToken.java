@@ -7,7 +7,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.*;
-import java.time.OffsetDateTime;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "email_verification_tokens")
@@ -29,16 +29,16 @@ public class EmailVerificationToken extends BaseEntity {
 
     @NotNull(message = "Expiry date is required")
     @Column(name = "expiry_date", nullable = false)
-    private OffsetDateTime expiryDate;
+    private LocalDateTime expiryDate;
 
     @Builder.Default
     private Boolean verified = false;
 
     @Column(name = "created_at", nullable = false, updatable = false)
-    private OffsetDateTime createdAt;
+    private LocalDateTime createdAt;
 
     @PrePersist
     protected void onCreate() {
-        createdAt = OffsetDateTime.now();
+        createdAt = LocalDateTime.now();
     }
 }

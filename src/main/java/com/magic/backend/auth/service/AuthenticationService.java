@@ -26,7 +26,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import java.time.OffsetDateTime;
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Service
@@ -121,7 +121,7 @@ public class AuthenticationService {
             throw new InvalidTokenException("Refresh token was previously revoked. All sessions invalidated.");
         }
 
-        if (oldToken.getExpiryDate().isBefore(OffsetDateTime.now())) {
+        if (oldToken.getExpiryDate().isBefore(LocalDateTime.now())) {
             refreshTokenRepository.delete(oldToken);
             throw new TokenExpiredException("Refresh token has expired. Please login again.");
         }
@@ -176,7 +176,7 @@ public class AuthenticationService {
 
     private RefreshToken createRefreshToken(User user) {
         String tokenString = UUID.randomUUID().toString();
-        OffsetDateTime expiryDate = OffsetDateTime.now().plusSeconds(refreshExpirationMs / 1000);
+        LocalDateTime expiryDate = LocalDateTime.now().plusSeconds(refreshExpirationMs / 1000);
 
         RefreshToken refreshToken = RefreshToken.builder()
                 .user(user)

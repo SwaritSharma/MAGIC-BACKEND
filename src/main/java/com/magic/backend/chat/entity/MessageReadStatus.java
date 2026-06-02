@@ -4,7 +4,7 @@ import com.magic.backend.common.entity.BaseEntity;
 import com.magic.backend.user.entity.User;
 import jakarta.persistence.*;
 import lombok.*;
-import java.time.OffsetDateTime;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "message_read_status", uniqueConstraints = {
@@ -26,5 +26,5 @@ public class MessageReadStatus extends BaseEntity {
     private User user;
 
     @Column(name = "read_at")
-    private OffsetDateTime readAt;
+    private LocalDateTime readAt;
 }

@@ -11,5 +11,6 @@ import java.util.UUID;
 public interface MembershipRepository extends JpaRepository<Membership, UUID> {
     List<Membership> findByUserId(UUID userId);
     Optional<Membership> findByRelationshipIdAndUserId(UUID relationshipId, UUID userId);
+    List<Membership> findByRelationshipId(UUID relationshipId);
     boolean existsByRelationshipIdAndUserId(UUID relationshipId, UUID userId);
 }

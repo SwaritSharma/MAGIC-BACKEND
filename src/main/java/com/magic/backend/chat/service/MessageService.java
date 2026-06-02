@@ -15,7 +15,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import java.time.OffsetDateTime;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -101,7 +101,7 @@ public class MessageService {
         List<MessageReadStatus> statuses = readStatusRepository.findByMessageId(messageId);
         for (MessageReadStatus status : statuses) {
             if (status.getUser().getId().equals(currentUserId) && status.getReadAt() == null) {
-                status.setReadAt(OffsetDateTime.now());
+                status.setReadAt(LocalDateTime.now());
                 readStatusRepository.save(status);
             }
         }

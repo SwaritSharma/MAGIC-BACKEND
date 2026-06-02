@@ -1,7 +1,7 @@
 package com.magic.backend.music.dto;
 
 import lombok.*;
-import java.time.OffsetDateTime;
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 /**
@@ -26,5 +26,5 @@ public class SongResponse {
     private Integer releaseYear;
     private Integer popularity;
     private String genres;
-    private OffsetDateTime createdAt;
+    private LocalDateTime createdAt;
 }

@@ -4,7 +4,7 @@ import com.magic.backend.common.entity.AuditEntity;
 import com.magic.backend.user.entity.User;
 import jakarta.persistence.*;
 import lombok.*;
-import java.time.OffsetDateTime;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "memory_comments")
@@ -31,5 +31,5 @@ public class MemoryComment extends AuditEntity {
     private boolean edited = false;
 
     @Column(name = "edited_at")
-    private OffsetDateTime editedAt;
+    private LocalDateTime editedAt;
 }

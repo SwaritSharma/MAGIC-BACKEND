@@ -1,7 +1,7 @@
 package com.magic.backend.memory.dto;
 
 import lombok.*;
-import java.time.OffsetDateTime;
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Getter
@@ -15,6 +15,6 @@ public class MemoryCommentResponse {
     private UUID authorId;
     private String content;
     private boolean edited;
-    private OffsetDateTime editedAt;
-    private OffsetDateTime createdAt;
+    private LocalDateTime editedAt;
+    private LocalDateTime createdAt;
 }

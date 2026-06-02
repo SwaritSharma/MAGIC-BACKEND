@@ -4,7 +4,7 @@ import com.magic.backend.common.entity.BaseEntity;
 import com.magic.backend.user.entity.User;
 import jakarta.persistence.*;
 import lombok.*;
-import java.time.OffsetDateTime;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "memberships", uniqueConstraints = {
@@ -31,10 +31,10 @@ public class Membership extends BaseEntity {
     private MembershipRole role = MembershipRole.PARTNER;
 
     @Column(name = "joined_at", nullable = false, updatable = false)
-    private OffsetDateTime joinedAt;
+    private LocalDateTime joinedAt;
 
     @PrePersist
     protected void onCreate() {
-        joinedAt = OffsetDateTime.now();
+        joinedAt = LocalDateTime.now();
     }
 }

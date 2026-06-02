@@ -1,7 +1,7 @@
 package com.magic.backend.relationship.dto;
 
 import lombok.*;
-import java.time.OffsetDateTime;
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Getter
@@ -14,5 +14,5 @@ public class MembershipResponse {
     private UUID relationshipId;
     private UUID userId;
     private String role;
-    private OffsetDateTime joinedAt;
+    private LocalDateTime joinedAt;
 }

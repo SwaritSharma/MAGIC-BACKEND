@@ -3,7 +3,7 @@ package com.magic.backend.chat.entity;
 import com.magic.backend.common.entity.BaseEntity;
 import jakarta.persistence.*;
 import lombok.*;
-import java.time.OffsetDateTime;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "voice_notes")
@@ -28,10 +28,10 @@ public class VoiceNote extends BaseEntity {
     private String transcription;
 
     @Column(name = "created_at", nullable = false, updatable = false)
-    private OffsetDateTime createdAt;
+    private LocalDateTime createdAt;
 
     @PrePersist
     protected void onCreate() {
-        createdAt = OffsetDateTime.now();
+        createdAt = LocalDateTime.now();
     }
 }

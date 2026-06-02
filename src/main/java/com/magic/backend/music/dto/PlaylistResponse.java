@@ -1,7 +1,7 @@
 package com.magic.backend.music.dto;
 
 import lombok.*;
-import java.time.OffsetDateTime;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -23,6 +23,6 @@ public class PlaylistResponse {
     private String playlistCategory;
     private int trackCount;
     private List<PlaylistTrackResponse> tracks;
-    private OffsetDateTime createdAt;
-    private OffsetDateTime updatedAt;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
 }

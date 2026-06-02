@@ -10,7 +10,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import java.time.OffsetDateTime;
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Service
@@ -29,7 +29,7 @@ public class PasswordResetService {
         tokenRepository.deleteByUser(user);
 
         String tokenString = UUID.randomUUID().toString();
-        OffsetDateTime expiryDate = OffsetDateTime.now().plusSeconds(expirationMs / 1000);
+        LocalDateTime expiryDate = LocalDateTime.now().plusSeconds(expirationMs / 1000);
 
         PasswordResetToken resetToken = PasswordResetToken.builder()
                 .user(user)
@@ -47,7 +47,7 @@ public class PasswordResetService {
         PasswordResetToken token = tokenRepository.findByToken(tokenString)
                 .orElseThrow(() -> new InvalidTokenException("Invalid password reset token"));
 
-        if (token.getExpiryDate().isBefore(OffsetDateTime.now())) {
+        if (token.getExpiryDate().isBefore(LocalDateTime.now())) {
             throw new TokenExpiredException("Password reset token has expired");
         }
 

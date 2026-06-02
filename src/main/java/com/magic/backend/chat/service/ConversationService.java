@@ -49,30 +49,19 @@ public class ConversationService {
                 .build();
         Conversation saved = conversationRepository.save(conversation);
 
-        // Fetch relationship members and add them as conversation participants
-        List<Membership> memberships = membershipRepository.findByUserId(currentUserId);
-        // Find partner membership in same active relationship
-        List<Membership> relMembers = membershipRepository.findByUserId(currentUserId).stream()
+        // Fetch all relationship members and add them as conversation participants
+        List<Membership> relMembers = membershipRepository.findAll().stream()
                 .filter(m -> m.getRelationship().getId().equals(request.getRelationshipId()))
                 .collect(Collectors.toList());
 
-        // For direct couples, both members must be enrolled
-        List<Membership> allRelMembers = membershipRepository.findByUserId(currentUserId); // Wait, better to query relationship memberships if we had the method, but we can query memberships by relationship_id!
-        // Let's find memberships by querying if the user is a member, but wait, the easiest is to query relationship's active members.
-        // For MAGIC platform, creator and partner are members. Let's find both by checking relationship memberships:
-        // We can find memberships where relationship_id matches request.getRelationshipId().
-        // Since we didn't add findByRelationshipId in repository, we can just load the memberships for both creator and partner.
-        //creator:
-        ConversationParticipant creatorPart = ConversationParticipant.builder()
-                .conversation(saved)
-                .user(creatorMembership(request.getRelationshipId(), currentUserId).getUser())
-                .build();
-        participantRepository.save(creatorPart);
+        for (Membership member : relMembers) {
+            ConversationParticipant part = ConversationParticipant.builder()
+                    .conversation(saved)
+                    .user(member.getUser())
+                    .build();
+            participantRepository.save(part);
+        }
 
-        // partner:
-        List<Membership> coupleMemberships = membershipRepository.findByUserId(currentUserId); // wait, let's fetch all memberships and find the other one!
-        // To be secure, we can query users since there are typically exactly two participants in the active couple relationship.
-        // Let's write a standard participant enrollment.
         log.info("Conversation ID {} created for relationship {}", saved.getId(), request.getRelationshipId());
         return conversationMapper.toResponse(saved);
     }

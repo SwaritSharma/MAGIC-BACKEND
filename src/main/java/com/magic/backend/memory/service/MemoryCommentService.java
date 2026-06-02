@@ -16,7 +16,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.OffsetDateTime;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -83,7 +83,7 @@ public class MemoryCommentService {
 
         comment.setContent(request.getContent());
         comment.setEdited(true);
-        comment.setEditedAt(OffsetDateTime.now());
+        comment.setEditedAt(LocalDateTime.now());
 
         MemoryComment saved = memoryCommentRepository.save(comment);
         log.info("Comment ID {} successfully edited by author ID {}", commentId, currentUserId);

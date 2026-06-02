@@ -1,7 +1,7 @@
 package com.magic.backend.music.dto;
 
 import lombok.*;
-import java.time.OffsetDateTime;
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Getter
@@ -16,6 +16,6 @@ public class FavoriteSongResponse {
     private String addedByName;
     private String note;
     private String emotionalReason;
-    private OffsetDateTime addedAt;
+    private LocalDateTime addedAt;
     private SongResponse song;
 }
